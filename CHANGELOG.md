@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/compliance-framework/plugin-dependabot-policies/compare/v0.5.1...v0.5.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** bump opa to v1.22.0 ([#17](https://github.com/compliance-framework/plugin-dependabot-policies/issues/17)) ([815f73d](https://github.com/compliance-framework/plugin-dependabot-policies/commit/815f73d5e0d6bf44f91634641fabc87657972f51))
+
 ## [0.5.1](https://github.com/compliance-framework/plugin-dependabot-policies/compare/v0.5.0...v0.5.1) (2026-10-28)
 
 
