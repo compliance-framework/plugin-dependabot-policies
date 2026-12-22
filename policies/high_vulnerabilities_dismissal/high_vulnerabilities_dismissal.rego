@@ -1,4 +1,4 @@
-package high_vulnerabilities_dismissal
+package compliance_framework.high_vulnerabilities_dismissal
 
 risk_templates := [{
 	"name": "High vulnerability unresolved beyond SLA",

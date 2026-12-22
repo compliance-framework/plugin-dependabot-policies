@@ -1,4 +1,4 @@
-package high_vulnerabilities_count
+package compliance_framework.high_vulnerabilities_count
 
 import future.keywords.in
 

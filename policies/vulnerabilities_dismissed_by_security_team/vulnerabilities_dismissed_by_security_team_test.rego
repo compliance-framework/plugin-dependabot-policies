@@ -1,6 +1,6 @@
-package vulnerabilities_dismissed_by_security_team_test
+package compliance_framework.vulnerabilities_dismissed_by_security_team_test
 
-import data.vulnerabilities_dismissed_by_security_team
+import data.compliance_framework.vulnerabilities_dismissed_by_security_team
 
 test_security_member_dismissed_vulnerability_ok if {
 	count(vulnerabilities_dismissed_by_security_team.violation) == 0 with input as {

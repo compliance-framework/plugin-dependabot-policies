@@ -1,6 +1,6 @@
-package low_vulnerabilities_dismissal_test
+package compliance_framework.low_vulnerabilities_dismissal_test
 
-import data.low_vulnerabilities_dismissal
+import data.compliance_framework.low_vulnerabilities_dismissal
 
 test_over_three_months_violation if {
 	now := time.parse_rfc3339_ns("2025-06-20T09:00:00Z")

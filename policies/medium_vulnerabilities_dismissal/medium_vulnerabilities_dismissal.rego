@@ -1,4 +1,4 @@
-package medium_vulnerabilities_dismissal
+package compliance_framework.medium_vulnerabilities_dismissal
 
 risk_templates := [{
 	"name": "Medium vulnerability unresolved beyond SLA",

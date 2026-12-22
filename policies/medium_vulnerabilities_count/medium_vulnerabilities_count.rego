@@ -1,4 +1,4 @@
-package medium_vulnerabilities_count
+package compliance_framework.medium_vulnerabilities_count
 
 import future.keywords.in
 

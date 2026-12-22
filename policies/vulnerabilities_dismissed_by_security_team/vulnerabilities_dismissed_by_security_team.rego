@@ -1,4 +1,4 @@
-package vulnerabilities_dismissed_by_security_team
+package compliance_framework.vulnerabilities_dismissed_by_security_team
 
 risk_templates := [{
 	"name": "Vulnerability dismissed by unauthorized member",
