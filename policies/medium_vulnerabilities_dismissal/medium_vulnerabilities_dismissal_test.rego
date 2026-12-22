@@ -1,6 +1,6 @@
-package medium_vulnerabilities_dismissal_test
+package compliance_framework.medium_vulnerabilities_dismissal_test
 
-import data.medium_vulnerabilities_dismissal as mvd
+import data.compliance_framework.medium_vulnerabilities_dismissal as mvd
 
 test_over_one_month_violation if {
 	now := time.parse_rfc3339_ns("2025-06-20T09:00:00Z")

@@ -1,4 +1,4 @@
-package critical_vulnerabilities_dismissal
+package compliance_framework.critical_vulnerabilities_dismissal
 
 risk_templates := [{
 	"name": "Critical vulnerability unresolved beyond SLA",

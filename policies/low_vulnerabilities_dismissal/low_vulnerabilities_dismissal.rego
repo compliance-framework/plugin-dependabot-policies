@@ -1,4 +1,4 @@
-package low_vulnerabilities_dismissal
+package compliance_framework.low_vulnerabilities_dismissal
 
 risk_templates := [{
 	"name": "Low vulnerability unresolved beyond SLA",
