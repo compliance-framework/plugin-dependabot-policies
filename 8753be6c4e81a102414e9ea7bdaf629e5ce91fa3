@@ -2,3 +2,7 @@ lisa-design:
 - Only the package line of the 24 .rego files and the import line of the 12 test files change. Policy names, directory and file names (including the misspelt vulnerability_dimissal_count_test.rego), rule bodies, titles, risk templates, README and CHANGELOG are intentionally untouched: the spec limits the PR to the namespace move.
 - Test packages move under compliance_framework too (compliance_framework.<name>_test). The evaluator (api/pkg/policyeval) skips files ending in _test.rego, so they are not evaluated as policies; the probe returns 12 results, not 24.
 - The package name is the evidence's _policy label, so it becomes compliance_framework.<name>. This is the intended consequence, stated in the PR description; do not alias or keep the bare packages alongside.
+
+lisa-design:
+- Tests keep their own packages (compliance_framework.<name>_test, importing the policy), as before. Moving them into the policy's package (ccf-review REGO-TEST-001) would rewrite every test body, which the spec excludes.
+- The PR title is a plain "fix:", as the spec sets it. The _policy label change is stated in the PR description rather than with "!": for plugin-dependabot v0.7.0 and later this bundle produces no evidence today, so there is nothing to break there; with agent v0.6.2 (plugin-dependabot v0.6.0) the moved packages still return 12 results, only the label differs.
