@@ -6,3 +6,8 @@ lisa-design:
 lisa-design:
 - Tests keep their own packages (compliance_framework.<name>_test, importing the policy), as before. Moving them into the policy's package (ccf-review REGO-TEST-001) would rewrite every test body, which the spec excludes.
 - The PR title is a plain "fix:", as the spec sets it. The _policy label change is stated in the PR description rather than with "!": for plugin-dependabot v0.7.0 and later this bundle produces no evidence today, so there is nothing to break there; with agent v0.6.2 (plugin-dependabot v0.6.0) the moved packages still return 12 results, only the label differs.
+
+lisa-selfreview:
+- Pass 1 (strict): no findings on the diff. Verified at HEAD: grep shows 24 of 24 packages under compliance_framework; opa test 49/49 (49/49 on main); opa fmt --list --fail, opa check --strict and opa build --bundle pass (local OPA 1.13.2; CI pins 1.21.3); actionlint v1.7.12 passes; evaluator probe (agent v0.9.7, api v0.22.6) returns 12 results, 0 on main. regal lint not run locally (not installed).
+- Considered and left to the design notes: REGO-TEST-001 (separate test packages), CORE-REL-001 (title not marked breaking).
+- Pre-existing, outside this diff, not raised: no METADATA blocks (REGO-META-001), likelihood_hint "moderate" (REGO-RISK-001), README describes the local-ssh plugin (REGO-README-001), misspelt vulnerability_dimissal_count_test.rego, Makefile test target calls "OPA" in upper case.
