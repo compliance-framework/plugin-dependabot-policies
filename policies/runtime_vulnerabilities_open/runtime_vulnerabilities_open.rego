@@ -29,12 +29,12 @@ risk_templates := [{
 serious_runtime_alerts := [alert |
 	some alert in input.alerts
 	alert.state == "open"
-	alert.dependency.dependency_scope == "runtime"
+	alert.dependency.scope == "runtime"
 	alert.security_vulnerability.severity in {"critical", "high"}
 ]
 
 violation[{"id": "serious_runtime_vulnerability_open"}] if {
-	count(serious_runtime_alerts) > 0
+	count(serious_runtime_alerts) == 0
 }
 
 title := "No open critical or high severity vulnerabilities in runtime dependencies"
