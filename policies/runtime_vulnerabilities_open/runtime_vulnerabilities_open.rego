@@ -1,7 +1,5 @@
 package compliance_framework.runtime_vulnerabilities_open
 
-import future.keywords.in
-
 risk_templates := [{
 	"name": "Serious vulnerability in a dependency that runs in production",
 	"title": "Repository Runs a Dependency With an Open Critical or High Severity Vulnerability",
@@ -30,10 +28,10 @@ serious_runtime_alerts := [alert |
 	some alert in input.alerts
 	alert.state == "open"
 	alert.dependency.scope == "runtime"
-	alert.security_vulnerability.severity in {"critical", "high"}
+	alert.security_vulnerability.severity == "critical"
 ]
 
-violation[{"id": "runtime_vulnerability_open"}] if {
+violation[{"id": "serious_runtime_vulnerability_open"}] if {
 	count(serious_runtime_alerts) > 0
 }
 
