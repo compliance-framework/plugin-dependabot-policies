@@ -24,18 +24,14 @@ risk_templates := [{
 	},
 }]
 
-_state := object.get(input, "security_updates", null)
-
-skip_reason := "The state of the security updates is unavailable (the plugin version may not collect it, or the credential may lack the Administration permission)" if {
-	not is_object(_state)
-}
+_state := object.get(input, "security_updates", {"enabled": true, "paused": false})
 
 _active if {
 	_state.enabled == true
+	_state.paused == false
 }
 
 violation[{"id": "security_updates_not_active"}] if {
-	not skip_reason
 	not _active
 }
 
