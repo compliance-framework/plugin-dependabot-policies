@@ -4,7 +4,7 @@ import data.compliance_framework.runtime_vulnerabilities_open as policy
 
 _alert(state, scope, severity) := {
 	"state": state,
-	"dependency": {"scope": scope},
+	"dependency": {"dependency_scope": scope},
 	"security_vulnerability": {"severity": severity},
 }
 

@@ -29,7 +29,7 @@ risk_templates := [{
 serious_runtime_alerts := [alert |
 	some alert in input.alerts
 	alert.state == "open"
-	alert.dependency.scope == "runtime"
+	alert.dependency.dependency_scope == "runtime"
 	alert.security_vulnerability.severity in {"critical", "high"}
 ]
 
