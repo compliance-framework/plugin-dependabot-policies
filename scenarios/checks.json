@@ -112,6 +112,14 @@
       "violations": [
         "patchable_vulnerability_dismissed"
       ]
+    },
+    {
+      "id": "security_updates_enabled",
+      "package": "compliance_framework.security_updates_enabled",
+      "subject": "repository",
+      "violations": [
+        "security_updates_not_active"
+      ]
     }
   ]
 }
