@@ -32,7 +32,6 @@ skip_reason := "The state of the security updates is unavailable (the plugin ver
 
 _active if {
 	_state.enabled == true
-	_state.paused == false
 }
 
 violation[{"id": "security_updates_not_active"}] if {
