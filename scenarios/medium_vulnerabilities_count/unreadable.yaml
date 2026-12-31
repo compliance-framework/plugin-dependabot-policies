@@ -1,0 +1,18 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: medium-vulnerabilities-count-unreadable, description: "GitHub refuses the alerts, one of which the policy would find" }
+extends: baseline
+check:
+  id: medium_vulnerabilities_count
+  outcome: not-sent
+  agent: fails
+  subject: { repository: app, organization: example-org }
+faults:
+  - { kind: status, op: dependabot/list-alerts-for-repo, status: 403 }
+state:
+  alert:
+    - { key: example-org/app/1, merge: { state: open, auto_dismissed_at: null, security_vulnerability: { severity: medium } } }
+    - { key: example-org/app/2, merge: { state: open, auto_dismissed_at: null, security_vulnerability: { severity: medium } } }
+    - { key: example-org/app/3, merge: { state: open, auto_dismissed_at: null, security_vulnerability: { severity: medium } } }
+    - { key: example-org/app/4, merge: { state: open, auto_dismissed_at: null, security_vulnerability: { severity: medium } } }
+    - { key: example-org/app/5, merge: { state: open, auto_dismissed_at: null, security_vulnerability: { severity: medium } } }
