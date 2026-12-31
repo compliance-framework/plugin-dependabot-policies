@@ -9,11 +9,11 @@ _alert(state, scope, severity) := {
 }
 
 test_violate_when_critical_runtime_alert_is_open if {
-	policy.violation[{"id": "serious_runtime_vulnerability_open"}] with input as {"alerts": [_alert("open", "runtime", "critical")]}
+	policy.violation[{"id": "runtime_vulnerability_open"}] with input as {"alerts": [_alert("open", "runtime", "critical")]}
 }
 
 test_violate_when_high_runtime_alert_is_open if {
-	policy.violation[{"id": "serious_runtime_vulnerability_open"}] with input as {"alerts": [_alert("open", "runtime", "high")]}
+	policy.violation[{"id": "runtime_vulnerability_open"}] with input as {"alerts": [_alert("open", "runtime", "high")]}
 }
 
 test_pass_when_alert_is_for_development if {

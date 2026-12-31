@@ -33,8 +33,8 @@ serious_runtime_alerts := [alert |
 	alert.security_vulnerability.severity in {"critical", "high"}
 ]
 
-violation[{"id": "serious_runtime_vulnerability_open"}] if {
-	count(serious_runtime_alerts) == 0
+violation[{"id": "runtime_vulnerability_open"}] if {
+	count(serious_runtime_alerts) > 0
 }
 
 title := "No open critical or high severity vulnerabilities in runtime dependencies"
