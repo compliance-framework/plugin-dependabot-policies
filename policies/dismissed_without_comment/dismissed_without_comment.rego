@@ -5,7 +5,7 @@ import rego.v1
 without_comment := [alert |
 	some alert in input.alerts
 	alert.state == "dismissed"
-	object.get(alert, "dismissal_comment", "") == ""
+	object.get(alert, "dismissed_comment", "") == ""
 ]
 
 violation[{"id": "dismissed_without_comment"}] if {
