@@ -112,6 +112,14 @@
       "violations": [
         "patchable_vulnerability_dismissed"
       ]
+    },
+    {
+      "id": "runtime_vulnerabilities_open",
+      "package": "compliance_framework.runtime_vulnerabilities_open",
+      "subject": "repository",
+      "violations": [
+        "serious_runtime_vulnerability_open"
+      ]
     }
   ]
 }
