@@ -1,0 +1,15 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: critical-vulnerabilities-count-unreadable, description: "GitHub refuses the alerts, one of which the policy would find" }
+extends: baseline
+check:
+  id: critical_vulnerabilities_count
+  outcome: not-sent
+  agent: fails
+  subject: { repository: app, organization: example-org }
+faults:
+  - { kind: status, op: dependabot/list-alerts-for-repo, status: 403 }
+state:
+  alert:
+    - { key: example-org/app/1, merge: { state: open, auto_dismissed_at: null, security_vulnerability: { severity: critical } } }
+    - { key: example-org/app/2, merge: { state: open, auto_dismissed_at: null, security_vulnerability: { severity: critical } } }
