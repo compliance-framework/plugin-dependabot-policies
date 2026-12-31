@@ -1,0 +1,19 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: dismissed_without_comment-pass
+  description: The dismissed alert has a comment
+extends: baseline
+# What is different from the plugin's baseline. Most policies pass on the baseline as it is, and need nothing here.
+state:
+  alert:
+    - key: example-org/app/1
+      merge:
+        state: dismissed
+        dismissed_comment: The code that has the problem is never called
+check:
+  id: dismissed_without_comment
+  outcome: pass
+  subject:
+    organization: example-org
+    repository: app

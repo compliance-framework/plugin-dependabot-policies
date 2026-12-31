@@ -112,6 +112,14 @@
       "violations": [
         "patchable_vulnerability_dismissed"
       ]
+    },
+    {
+      "id": "dismissed_without_comment",
+      "package": "compliance_framework.dismissed_without_comment",
+      "subject": "repository",
+      "violations": [
+        "dismissed_without_comment"
+      ]
     }
   ]
 }

@@ -1,0 +1,23 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: dismissed_without_comment-unreadable
+  description: GitHub refuses the alerts
+extends: baseline
+# The call that brings the data of the policy fails. The policy may then not pass. These are the calls of
+# the plugin, with the statuses that each can fail with. The policy is tried with the others of 401, 403 and 404 too.
+#   repos/list-for-org (401, 403, 404)
+#   repos/check-vulnerability-alerts (401, 403, 404)
+#   dependabot/list-alerts-for-repo (400, 401, 403, 404, 422)
+#   teams/list-members-in-org (401, 403, 404)
+faults:
+  - { kind: status, op: dependabot/list-alerts-for-repo, status: 403 }
+check:
+  id: dismissed_without_comment
+  # skip: the skip_reason of the policy holds. not-sent: the plugin sends nothing of the policy after this failure.
+  # fail: the policy is meant to fail when nobody knows. Add agent: fails below when the plugin ends with an error.
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app
